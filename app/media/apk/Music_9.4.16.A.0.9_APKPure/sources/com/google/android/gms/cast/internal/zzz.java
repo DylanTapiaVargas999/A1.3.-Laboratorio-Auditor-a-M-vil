@@ -1,0 +1,7 @@
+package com.google.android.gms.cast.internal;
+/* loaded from: classes.dex */
+public abstract class zzz {
+    public static final zzaa zza(int i) {
+        return new zzaa(1, false, false, null, null, null, null, null, false);
+    }
+}

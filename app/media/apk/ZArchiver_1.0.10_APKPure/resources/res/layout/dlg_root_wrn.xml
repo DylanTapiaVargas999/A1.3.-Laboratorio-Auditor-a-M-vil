@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:paddingLeft="20dp" android:paddingTop="8dp" android:paddingRight="20dp" android:paddingBottom="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:isScrollContainer="true">
+    <TextView android:textAppearance="?android:attr/textAppearanceMedium" android:gravity="start|center_vertical" android:id="@+id/text" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/RTW_WARNING" android:textAlignment="viewStart"/>
+    <CheckBox android:gravity="start|center_vertical" android:id="@+id/cbDontShow" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/FSD_DONT_SHOW" android:textAlignment="viewStart"/>
+</LinearLayout>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/rlRoot" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/ivParent" android:layout_width="0px" android:layout_height="0px" android:contentDescription="@null" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+    <ru.zdevs.zarchiver.ui.FilePanelView android:textColor="?attr/defaultTextColorFileListMessage" android:id="@+id/fp" android:layout_width="0px" android:layout_height="0px" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+    <View android:id="@+id/ibActionBg" android:visibility="gone" android:layout_width="0px" android:layout_height="0px" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintStart_toStartOf="0" app:layout_constraintTop_toTopOf="0"/>
+    <ru.zdevs.zarchiver.ui.ctrl.fab.FloatingActionMenu android:id="@+id/ibAction" android:visibility="gone" app:layout_constraintBottom_toBottomOf="0" app:layout_constraintEnd_toEndOf="0" app:layout_constraintRight_toRightOf="0" style="@style/FloatingActionButtonStyle"/>
+</android.support.constraint.ConstraintLayout>

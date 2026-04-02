@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="full_player_control_size">46dp</dimen>
+    <dimen name="full_player_controls_top_padding">10dp</dimen>
+    <dimen name="full_player_controls_weight_inner">0.05</dimen>
+    <dimen name="full_player_controls_weight_outer">0.4</dimen>
+    <dimen name="full_player_metadata_bottom_padding">6dp</dimen>
+    <dimen name="full_player_padding_medium">22dp</dimen>
+    <dimen name="full_player_padding_small">15dp</dimen>
+    <dimen name="full_player_play_pause_size">58dp</dimen>
+    <dimen name="full_player_text_spacing">4dp</dimen>
+    <dimen name="full_player_tracking_size">50dp</dimen>
+    <dimen name="full_screen_dialog_fine_print_size">14sp</dimen>
+    <dimen name="full_screen_dialog_main_text_size">16sp</dimen>
+    <dimen name="full_screen_dialog_title_size">24sp</dimen>
+    <dimen name="full_screen_dialog_width">360dp</dimen>
+    <dimen name="preference_category_padding_start">56dp</dimen>
+</resources>

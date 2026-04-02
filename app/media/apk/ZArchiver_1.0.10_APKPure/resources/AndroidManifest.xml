@@ -1,0 +1,734 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:versionCode="101035" android:versionName="1.0.10" android:installLocation="auto" android:compileSdkVersion="34" android:compileSdkVersionCodename="14" package="ru.zdevs.zarchiver" platformBuildVersionCode="34" platformBuildVersionName="14">
+    <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="34"/>
+    <queries>
+        <intent>
+            <action android:name="ru.zdevs.zarchiver.plugin.PLUGIN_APPLICATION"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:mimeType="*/*" android:scheme="content"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:mimeType="*/*" android:scheme="file"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent>
+    </queries>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29"/>
+    <uses-permission android:name="android.permission.WRITE_MEDIA_STORAGE" android:maxSdkVersion="29"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.ACCESS_SUPERUSER"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" android:minSdkVersion="28"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" android:minSdkVersion="34"/>
+    <uses-permission-sdk-23 android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <uses-permission-sdk-23 android:name="android.permission.MANAGE_EXTERNAL_STORAGE" android:minSdkVersion="30"/>
+    <uses-permission-sdk-23 android:name="android.permission.POST_NOTIFICATIONS" android:minSdkVersion="33"/>
+    <uses-permission android:name="ru.zdevs.zarchiver.permission.PLUGIN.CLOUD"/>
+    <uses-permission android:name="ru.zdevs.zarchiver.permission.PLUGIN.USB"/>
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+    <uses-feature android:name="android.hardware.type.pc" android:required="false"/>
+    <uses-feature android:name="android.software.leanback" android:required="false"/>
+    <supports-screens android:anyDensity="true" android:smallScreens="true" android:normalScreens="true" android:largeScreens="true" android:resizeable="true" android:xlargeScreens="true"/>
+    <uses-permission android:name="moe.shizuku.manager.permission.API_V23"/>
+    <application android:theme="@style/AppTheme.Dark" android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:name="ru.zdevs.zarchiver.ZApp" android:allowBackup="true" android:restoreAnyVersion="true" android:hardwareAccelerated="true" android:largeHeap="true" android:supportsRtl="true" android:banner="@drawable/ic_tvbanner" android:extractNativeLibs="true" android:roundIcon="@mipmap/ic_launcher_round" android:appCategory="productivity" android:requestLegacyExternalStorage="true" android:requestRawExternalStorageAccess="true" android:localeConfig="@xml/locales_config">
+        <activity android:theme="@style/AppTheme.Dark" android:name="ru.zdevs.zarchiver.ZArchiver" android:exported="true" android:launchMode="singleTask" android:configChanges="smallestScreenSize|screenSize|screenLayout|orientation" android:windowSoftInputMode="adjustPan" android:resizeableActivity="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:host="*"/>
+                <data android:scheme="file"/>
+                <data android:scheme="content"/>
+                <data android:mimeType="application/octet-stream"/>
+                <data android:mimeType="resource/folder"/>
+            </intent-filter>
+            <intent-filter android:priority="2147483647">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:host="*"/>
+                <data android:scheme="file"/>
+                <data android:scheme="content"/>
+                <data android:mimeType="application/zstd"/>
+                <data android:mimeType="application/vnd.ms-cab-compressed"/>
+                <data android:mimeType="application/vnd.rar"/>
+                <data android:mimeType="application/rar"/>
+                <data android:mimeType="application/zip"/>
+                <data android:mimeType="application/x-cpio"/>
+                <data android:mimeType="application/x-debian-package"/>
+                <data android:mimeType="application/x-gtar"/>
+                <data android:mimeType="application/x-iso9660-image"/>
+                <data android:mimeType="application/x-lha"/>
+                <data android:mimeType="application/x-lzh"/>
+                <data android:mimeType="application/x-lzx"/>
+                <data android:mimeType="application/x-tar"/>
+                <data android:mimeType="application/x-apple-diskimage"/>
+                <data android:mimeType="application/x-ustar"/>
+                <data android:mimeType="application/x-gtar-compressed"/>
+                <data android:mimeType="application/x-zip-compressed"/>
+                <data android:mimeType="application/gnutar"/>
+                <data android:mimeType="application/x-compressed"/>
+                <data android:mimeType="application/x-7z-compressed"/>
+                <data android:mimeType="application/x-lz4"/>
+                <data android:mimeType="application/x-ace-compressed"/>
+                <data android:mimeType="application/x-bzip"/>
+                <data android:mimeType="application/x-bzip2"/>
+                <data android:mimeType="application/x-gzip"/>
+                <data android:mimeType="application/x-xz"/>
+                <data android:mimeType="application/vnd.ms-cab-compressed"/>
+                <data android:mimeType="application/x-lzma"/>
+                <data android:mimeType="application/java-archive"/>
+                <data android:mimeType="application/x-rar-compressed"/>
+                <data android:mimeType="application/x-compress"/>
+                <data android:mimeType="application/x-rpm"/>
+                <data android:mimeType="application/gzip"/>
+                <data android:mimeType="application/7z"/>
+                <data android:mimeType="application/gz"/>
+                <data android:mimeType="application/bz"/>
+                <data android:mimeType="application/bz2"/>
+                <data android:mimeType="application/xz"/>
+                <data android:mimeType="application/zipx"/>
+                <data android:mimeType="application/lza"/>
+                <data android:mimeType="application/lzx"/>
+                <data android:mimeType="application/lzma"/>
+            </intent-filter>
+            <intent-filter android:priority="2147483647">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:host="*"/>
+                <data android:mimeType="*/*"/>
+                <data android:scheme="file"/>
+                <data android:scheme="content"/>
+                <data android:pathPattern=".*.zip"/>
+                <data android:pathPattern=".*..*.zip"/>
+                <data android:pathPattern=".*..*..*.zip"/>
+                <data android:pathPattern=".*..*..*..*.zip"/>
+                <data android:pathPattern=".*..*..*..*..*.zip"/>
+                <data android:pathPattern=".*..*..*..*..*..*.zip"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.zip"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.zip"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.zip"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.zip"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.zip"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.zip"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.zip"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.zip"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.zip"/>
+                <data android:pathPattern=".*.rar"/>
+                <data android:pathPattern=".*..*.rar"/>
+                <data android:pathPattern=".*..*..*.rar"/>
+                <data android:pathPattern=".*..*..*..*.rar"/>
+                <data android:pathPattern=".*..*..*..*..*.rar"/>
+                <data android:pathPattern=".*..*..*..*..*..*.rar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.rar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.rar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.rar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.rar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.rar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.rar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.rar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.rar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.rar"/>
+                <data android:pathPattern=".*.tar"/>
+                <data android:pathPattern=".*..*.tar"/>
+                <data android:pathPattern=".*..*..*.tar"/>
+                <data android:pathPattern=".*..*..*..*.tar"/>
+                <data android:pathPattern=".*..*..*..*..*.tar"/>
+                <data android:pathPattern=".*..*..*..*..*..*.tar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.tar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.tar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.tar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.tar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.tar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.tar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.tar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.tar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.tar"/>
+                <data android:pathPattern=".*.gz"/>
+                <data android:pathPattern=".*..*.gz"/>
+                <data android:pathPattern=".*..*..*.gz"/>
+                <data android:pathPattern=".*..*..*..*.gz"/>
+                <data android:pathPattern=".*..*..*..*..*.gz"/>
+                <data android:pathPattern=".*..*..*..*..*..*.gz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.gz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.gz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.gz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.gz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.gz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.gz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.gz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.gz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.gz"/>
+                <data android:pathPattern=".*.bz"/>
+                <data android:pathPattern=".*..*.bz"/>
+                <data android:pathPattern=".*..*..*.bz"/>
+                <data android:pathPattern=".*..*..*..*.bz"/>
+                <data android:pathPattern=".*..*..*..*..*.bz"/>
+                <data android:pathPattern=".*..*..*..*..*..*.bz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.bz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.bz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.bz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.bz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.bz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.bz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.bz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.bz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.bz"/>
+                <data android:pathPattern=".*.bz2"/>
+                <data android:pathPattern=".*..*.bz2"/>
+                <data android:pathPattern=".*..*..*.bz2"/>
+                <data android:pathPattern=".*..*..*..*.bz2"/>
+                <data android:pathPattern=".*..*..*..*..*.bz2"/>
+                <data android:pathPattern=".*..*..*..*..*..*.bz2"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.bz2"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.bz2"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.bz2"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.bz2"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.bz2"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.bz2"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.bz2"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.bz2"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.bz2"/>
+                <data android:pathPattern=".*.bzip2"/>
+                <data android:pathPattern=".*..*.bzip2"/>
+                <data android:pathPattern=".*..*..*.bzip2"/>
+                <data android:pathPattern=".*..*..*..*.bzip2"/>
+                <data android:pathPattern=".*..*..*..*..*.bzip2"/>
+                <data android:pathPattern=".*..*..*..*..*..*.bzip2"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.bzip2"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.bzip2"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.bzip2"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.bzip2"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.bzip2"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.bzip2"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.bzip2"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.bzip2"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.bzip2"/>
+                <data android:pathPattern=".*.zipx"/>
+                <data android:pathPattern=".*..*.zipx"/>
+                <data android:pathPattern=".*..*..*.zipx"/>
+                <data android:pathPattern=".*..*..*..*.zipx"/>
+                <data android:pathPattern=".*..*..*..*..*.zipx"/>
+                <data android:pathPattern=".*..*..*..*..*..*.zipx"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.zipx"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.zipx"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.zipx"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.zipx"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.zipx"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.zipx"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.zipx"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.zipx"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.zipx"/>
+                <data android:pathPattern=".*.7z"/>
+                <data android:pathPattern=".*..*.7z"/>
+                <data android:pathPattern=".*..*..*.7z"/>
+                <data android:pathPattern=".*..*..*..*.7z"/>
+                <data android:pathPattern=".*..*..*..*..*.7z"/>
+                <data android:pathPattern=".*..*..*..*..*..*.7z"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.7z"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.7z"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.7z"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.7z"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.7z"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.7z"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.7z"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.7z"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.7z"/>
+                <data android:pathPattern=".*.iso"/>
+                <data android:pathPattern=".*..*.iso"/>
+                <data android:pathPattern=".*..*..*.iso"/>
+                <data android:pathPattern=".*..*..*..*.iso"/>
+                <data android:pathPattern=".*..*..*..*..*.iso"/>
+                <data android:pathPattern=".*..*..*..*..*..*.iso"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.iso"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.iso"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.iso"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.iso"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.iso"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.iso"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.iso"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.iso"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.iso"/>
+                <data android:pathPattern=".*.7z.001"/>
+                <data android:pathPattern=".*..*.7z.001"/>
+                <data android:pathPattern=".*..*..*.7z.001"/>
+                <data android:pathPattern=".*..*..*..*.7z.001"/>
+                <data android:pathPattern=".*..*..*..*..*.7z.001"/>
+                <data android:pathPattern=".*..*..*..*..*..*.7z.001"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.7z.001"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.7z.001"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.7z.001"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.7z.001"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.7z.001"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.7z.001"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.7z.001"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.7z.001"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.7z.001"/>
+                <data android:pathPattern=".*.zip.001"/>
+                <data android:pathPattern=".*..*.zip.001"/>
+                <data android:pathPattern=".*..*..*.zip.001"/>
+                <data android:pathPattern=".*..*..*..*.zip.001"/>
+                <data android:pathPattern=".*..*..*..*..*.zip.001"/>
+                <data android:pathPattern=".*..*..*..*..*..*.zip.001"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.zip.001"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.zip.001"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.zip.001"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.zip.001"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.zip.001"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.zip.001"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.zip.001"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.zip.001"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.zip.001"/>
+                <data android:pathPattern=".*.tgz"/>
+                <data android:pathPattern=".*..*.tgz"/>
+                <data android:pathPattern=".*..*..*.tgz"/>
+                <data android:pathPattern=".*..*..*..*.tgz"/>
+                <data android:pathPattern=".*..*..*..*..*.tgz"/>
+                <data android:pathPattern=".*..*..*..*..*..*.tgz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.tgz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.tgz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.tgz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.tgz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.tgz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.tgz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.tgz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.tgz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.tgz"/>
+                <data android:pathPattern=".*.tbz"/>
+                <data android:pathPattern=".*..*.tbz"/>
+                <data android:pathPattern=".*..*..*.tbz"/>
+                <data android:pathPattern=".*..*..*..*.tbz"/>
+                <data android:pathPattern=".*..*..*..*..*.tbz"/>
+                <data android:pathPattern=".*..*..*..*..*..*.tbz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.tbz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.tbz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.tbz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.tbz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.tbz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.tbz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.tbz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.tbz"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.tbz"/>
+                <data android:pathPattern=".*.lzh"/>
+                <data android:pathPattern=".*..*.lzh"/>
+                <data android:pathPattern=".*..*..*.lzh"/>
+                <data android:pathPattern=".*..*..*..*.lzh"/>
+                <data android:pathPattern=".*..*..*..*..*.lzh"/>
+                <data android:pathPattern=".*..*..*..*..*..*.lzh"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.lzh"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.lzh"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.lzh"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.lzh"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.lzh"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.lzh"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.lzh"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.lzh"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.lzh"/>
+                <data android:pathPattern=".*.lza"/>
+                <data android:pathPattern=".*..*.lza"/>
+                <data android:pathPattern=".*..*..*.lza"/>
+                <data android:pathPattern=".*..*..*..*.lza"/>
+                <data android:pathPattern=".*..*..*..*..*.lza"/>
+                <data android:pathPattern=".*..*..*..*..*..*.lza"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.lza"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.lza"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.lza"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.lza"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.lza"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.lza"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.lza"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.lza"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.lza"/>
+                <data android:pathPattern=".*.lzma"/>
+                <data android:pathPattern=".*..*.lzma"/>
+                <data android:pathPattern=".*..*..*.lzma"/>
+                <data android:pathPattern=".*..*..*..*.lzma"/>
+                <data android:pathPattern=".*..*..*..*..*.lzma"/>
+                <data android:pathPattern=".*..*..*..*..*..*.lzma"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.lzma"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.lzma"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.lzma"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.lzma"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.lzma"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.lzma"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.lzma"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.lzma"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.lzma"/>
+                <data android:pathPattern=".*.ecm"/>
+                <data android:pathPattern=".*..*.ecm"/>
+                <data android:pathPattern=".*..*..*.ecm"/>
+                <data android:pathPattern=".*..*..*..*.ecm"/>
+                <data android:pathPattern=".*..*..*..*..*.ecm"/>
+                <data android:pathPattern=".*..*..*..*..*..*.ecm"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.ecm"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.ecm"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.ecm"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.ecm"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.ecm"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.ecm"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.ecm"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.ecm"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.ecm"/>
+                <data android:pathPattern=".*.z"/>
+                <data android:pathPattern=".*..*.z"/>
+                <data android:pathPattern=".*..*..*.z"/>
+                <data android:pathPattern=".*..*..*..*.z"/>
+                <data android:pathPattern=".*..*..*..*..*.z"/>
+                <data android:pathPattern=".*..*..*..*..*..*.z"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.z"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.z"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.z"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.z"/>
+                <data android:pathPattern=".*.wim"/>
+                <data android:pathPattern=".*..*.wim"/>
+                <data android:pathPattern=".*..*..*.wim"/>
+                <data android:pathPattern=".*..*..*..*.wim"/>
+                <data android:pathPattern=".*..*..*..*..*.wim"/>
+                <data android:pathPattern=".*.lz"/>
+                <data android:pathPattern=".*..*.lz"/>
+                <data android:pathPattern=".*..*..*.lz"/>
+                <data android:pathPattern=".*..*..*..*.lz"/>
+                <data android:pathPattern=".*..*..*..*..*.lz"/>
+                <data android:pathPattern=".*.lzo"/>
+                <data android:pathPattern=".*..*.lzo"/>
+                <data android:pathPattern=".*..*..*.lzo"/>
+                <data android:pathPattern=".*..*..*..*.lzo"/>
+                <data android:pathPattern=".*..*..*..*..*.lzo"/>
+                <data android:pathPattern=".*.tbz2"/>
+                <data android:pathPattern=".*..*.tbz2"/>
+                <data android:pathPattern=".*..*..*.tbz2"/>
+                <data android:pathPattern=".*..*..*..*.tbz2"/>
+                <data android:pathPattern=".*..*..*..*..*.tbz2"/>
+                <data android:pathPattern=".*.xz"/>
+                <data android:pathPattern=".*..*.xz"/>
+                <data android:pathPattern=".*..*..*.xz"/>
+                <data android:pathPattern=".*..*..*..*.xz"/>
+                <data android:pathPattern=".*..*..*..*..*.xz"/>
+                <data android:pathPattern=".*.rar.001"/>
+                <data android:pathPattern=".*..*.rar.001"/>
+                <data android:pathPattern=".*..*..*.rar.001"/>
+                <data android:pathPattern=".*..*..*..*.rar.001"/>
+                <data android:pathPattern=".*.zst"/>
+                <data android:pathPattern=".*..*.zst"/>
+                <data android:pathPattern=".*..*..*.zst"/>
+                <data android:pathPattern=".*..*..*..*.zst"/>
+            </intent-filter>
+            <intent-filter android:priority="2147483647">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:host="*"/>
+                <data android:mimeType="*/*"/>
+                <data android:scheme="file"/>
+                <data android:scheme="content"/>
+                <data android:pathPattern=".*.ZIP"/>
+                <data android:pathPattern=".*..*.ZIP"/>
+                <data android:pathPattern=".*..*..*.ZIP"/>
+                <data android:pathPattern=".*..*..*..*.ZIP"/>
+                <data android:pathPattern=".*..*..*..*..*.ZIP"/>
+                <data android:pathPattern=".*..*..*..*..*..*.ZIP"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.ZIP"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.ZIP"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.ZIP"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.ZIP"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.ZIP"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.ZIP"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.ZIP"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.ZIP"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.ZIP"/>
+                <data android:pathPattern=".*.Zip"/>
+                <data android:pathPattern=".*..*.Zip"/>
+                <data android:pathPattern=".*..*..*.Zip"/>
+                <data android:pathPattern=".*..*..*..*.Zip"/>
+                <data android:pathPattern=".*..*..*..*..*.Zip"/>
+                <data android:pathPattern=".*..*..*..*..*..*.Zip"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.Zip"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.Zip"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.Zip"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.Zip"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.Zip"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.Zip"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.Zip"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.Zip"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.Zip"/>
+                <data android:pathPattern=".*.RAR"/>
+                <data android:pathPattern=".*..*.RAR"/>
+                <data android:pathPattern=".*..*..*.RAR"/>
+                <data android:pathPattern=".*..*..*..*.RAR"/>
+                <data android:pathPattern=".*..*..*..*..*.RAR"/>
+                <data android:pathPattern=".*..*..*..*..*..*.RAR"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.RAR"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.RAR"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.RAR"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.RAR"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.RAR"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.RAR"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.RAR"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.RAR"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.RAR"/>
+                <data android:pathPattern=".*.Rar"/>
+                <data android:pathPattern=".*..*.Rar"/>
+                <data android:pathPattern=".*..*..*.Rar"/>
+                <data android:pathPattern=".*..*..*..*.Rar"/>
+                <data android:pathPattern=".*..*..*..*..*.Rar"/>
+                <data android:pathPattern=".*..*..*..*..*..*.Rar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.Rar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.Rar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.Rar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.Rar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.Rar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.Rar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.Rar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.Rar"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.Rar"/>
+                <data android:pathPattern=".*.7Z"/>
+                <data android:pathPattern=".*..*.7Z"/>
+                <data android:pathPattern=".*..*..*.7Z"/>
+                <data android:pathPattern=".*..*..*..*.7Z"/>
+                <data android:pathPattern=".*..*..*..*..*.7Z"/>
+                <data android:pathPattern=".*..*..*..*..*..*.7Z"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.7Z"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.7Z"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.7Z"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.7Z"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.7Z"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.7Z"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.7Z"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.7Z"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.7Z"/>
+                <data android:pathPattern=".*.ISO"/>
+                <data android:pathPattern=".*..*.ISO"/>
+                <data android:pathPattern=".*..*..*.ISO"/>
+                <data android:pathPattern=".*..*..*..*.ISO"/>
+                <data android:pathPattern=".*..*..*..*..*.ISO"/>
+                <data android:pathPattern=".*..*..*..*..*..*.ISO"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.ISO"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.ISO"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.ISO"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.ISO"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.ISO"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.ISO"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.ISO"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.ISO"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.ISO"/>
+                <data android:pathPattern=".*.Iso"/>
+                <data android:pathPattern=".*..*.Iso"/>
+                <data android:pathPattern=".*..*..*.Iso"/>
+                <data android:pathPattern=".*..*..*..*.Iso"/>
+                <data android:pathPattern=".*..*..*..*..*.Iso"/>
+                <data android:pathPattern=".*..*..*..*..*..*.Iso"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.Iso"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.Iso"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.Iso"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.Iso"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.Iso"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.Iso"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.Iso"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.Iso"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.Iso"/>
+                <data android:pathPattern=".*7Z.001"/>
+                <data android:pathPattern=".*ZIP.001"/>
+                <data android:pathPattern=".*.LZH"/>
+                <data android:pathPattern=".*..*.LZH"/>
+                <data android:pathPattern=".*..*..*.LZH"/>
+                <data android:pathPattern=".*..*..*..*.LZH"/>
+                <data android:pathPattern=".*..*..*..*..*.LZH"/>
+                <data android:pathPattern=".*..*..*..*..*..*.LZH"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.LZH"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.LZH"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.LZH"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.LZH"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.LZH"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.LZH"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.LZH"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.LZH"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.LZH"/>
+                <data android:pathPattern=".*.Lzh"/>
+                <data android:pathPattern=".*..*.Lzh"/>
+                <data android:pathPattern=".*..*..*.Lzh"/>
+                <data android:pathPattern=".*..*..*..*.Lzh"/>
+                <data android:pathPattern=".*..*..*..*..*.Lzh"/>
+                <data android:pathPattern=".*..*..*..*..*..*.Lzh"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.Lzh"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.Lzh"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.Lzh"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.Lzh"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*.Lzh"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*.Lzh"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*.Lzh"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*.Lzh"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*..*..*..*..*..*.Lzh"/>
+                <data android:pathPattern=".*.Z"/>
+                <data android:pathPattern=".*..*.Z"/>
+                <data android:pathPattern=".*..*..*.Z"/>
+                <data android:pathPattern=".*..*..*..*.Z"/>
+                <data android:pathPattern=".*..*..*..*..*.Z"/>
+                <data android:pathPattern=".*..*..*..*..*..*.Z"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*.Z"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*.Z"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*.Z"/>
+                <data android:pathPattern=".*..*..*..*..*..*..*..*..*..*.Z"/>
+                <data android:pathPattern=".*.ZST"/>
+                <data android:pathPattern=".*..*.ZST"/>
+                <data android:pathPattern=".*..*..*.ZST"/>
+                <data android:pathPattern=".*..*..*..*.ZST"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="ru.zdevs.zarchiver.action.EXTERNAL"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="ru.zdevs.zarchiver.category.OPEN"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="*/*"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="*/*"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/AppTheme.Dark" android:label="@string/OPT_TTL_SETTINGS" android:name="ru.zdevs.zarchiver.activity.SettingsDlg" android:resizeableActivity="true"/>
+        <activity android:theme="@style/AppTheme.Dark" android:label="@string/ABT_TTL_ABOUT" android:name="ru.zdevs.zarchiver.activity.AboutDlg" android:resizeableActivity="true"/>
+        <activity android:theme="@style/Theme.Transparent" android:name="ru.zdevs.zarchiver.activity.OpenAsDlg" android:resizeableActivity="true"/>
+        <activity android:theme="@style/AppTheme.Dark" android:name="ru.zdevs.zarchiver.activity.InstallApkDlg" android:configChanges="smallestScreenSize|screenSize|screenLayout|orientation" android:resizeableActivity="true"/>
+        <activity android:theme="@style/AppTheme.Dark" android:name="ru.zdevs.zarchiver.ZSelectFile" android:exported="true" android:excludeFromRecents="true" android:launchMode="singleTop" android:configChanges="smallestScreenSize|screenSize|screenLayout|orientation" android:windowSoftInputMode="adjustPan">
+            <intent-filter>
+                <action android:name="android.intent.action.GET_CONTENT"/>
+                <data android:mimeType="*/*"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.OPENABLE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.OPEN_DOCUMENT"/>
+                <data android:mimeType="*/*"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.OPENABLE"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Transparent" android:label="@string/MENU_EXTRACT_TO_DIR" android:name="ru.zdevs.zarchiver.activity.ExtractDlg" android:exported="true" android:launchMode="singleTask" android:configChanges="smallestScreenSize|screenSize|screenLayout|orientation" android:resizeableActivity="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:host="*"/>
+                <data android:scheme="file"/>
+                <data android:scheme="content"/>
+                <data android:mimeType="application/zstd"/>
+                <data android:mimeType="application/rar"/>
+                <data android:mimeType="application/zip"/>
+                <data android:mimeType="application/x-cpio"/>
+                <data android:mimeType="application/x-debian-package"/>
+                <data android:mimeType="application/x-gtar"/>
+                <data android:mimeType="application/x-iso9660-image"/>
+                <data android:mimeType="application/x-lha"/>
+                <data android:mimeType="application/x-lzh"/>
+                <data android:mimeType="application/x-lzx"/>
+                <data android:mimeType="application/x-tar"/>
+                <data android:mimeType="application/x-apple-diskimage"/>
+                <data android:mimeType="application/x-ustar"/>
+                <data android:mimeType="application/x-gtar-compressed"/>
+                <data android:mimeType="application/x-zip-compressed"/>
+                <data android:mimeType="application/gnutar"/>
+                <data android:mimeType="application/x-compressed"/>
+                <data android:mimeType="application/x-7z-compressed"/>
+                <data android:mimeType="application/x-lz4"/>
+                <data android:mimeType="application/x-ace-compressed"/>
+                <data android:mimeType="application/x-bzip"/>
+                <data android:mimeType="application/x-bzip2"/>
+                <data android:mimeType="application/x-gzip"/>
+                <data android:mimeType="application/x-xz"/>
+                <data android:mimeType="application/vnd.ms-cab-compressed"/>
+                <data android:mimeType="application/x-lzma"/>
+                <data android:mimeType="application/java-archive"/>
+                <data android:mimeType="application/x-rar-compressed"/>
+                <data android:mimeType="application/x-compress"/>
+                <data android:mimeType="application/x-rpm"/>
+                <data android:mimeType="application/gzip"/>
+                <data android:mimeType="application/7z"/>
+                <data android:mimeType="application/gz"/>
+                <data android:mimeType="application/bz"/>
+                <data android:mimeType="application/bz2"/>
+                <data android:mimeType="application/xz"/>
+                <data android:mimeType="application/zipx"/>
+                <data android:mimeType="application/lza"/>
+                <data android:mimeType="application/lzx"/>
+                <data android:mimeType="application/lzma"/>
+            </intent-filter>
+        </activity>
+        <activity android:theme="@style/Theme.Transparent" android:label="@string/MENU_INSTALL" android:name="ru.zdevs.zarchiver.activity.InstallApksDlg" android:exported="true" android:launchMode="singleTask" android:configChanges="smallestScreenSize|screenSize|screenLayout|orientation" android:resizeableActivity="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:host="*"/>
+                <data android:scheme="file"/>
+                <data android:scheme="content"/>
+                <data android:mimeType="application/apks"/>
+                <data android:mimeType="application/xapk"/>
+                <data android:mimeType="application/apkm"/>
+                <data android:mimeType="application/x-apks"/>
+                <data android:mimeType="application/x-xapk"/>
+                <data android:mimeType="application/x-apkm"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:host="*"/>
+                <data android:scheme="file"/>
+                <data android:scheme="content"/>
+                <data android:mimeType="*/*"/>
+                <data android:pathPattern=".*apks"/>
+                <data android:pathPattern=".*xapk"/>
+                <data android:pathPattern=".*apkm"/>
+                <data android:pathPattern=".*APKS"/>
+                <data android:pathPattern=".*XAPK"/>
+                <data android:pathPattern=".*APKM"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="@string/app_image_viewer_name" android:icon="@mipmap/ic_launcher_image" android:name="ru.zdevs.zarchiver.ZImageViewer" android:exported="true" android:launchMode="singleTask" android:configChanges="smallestScreenSize|screenSize|screenLayout|orientation">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:host="*"/>
+                <data android:scheme="file"/>
+                <data android:scheme="content"/>
+                <data android:mimeType="image/*"/>
+            </intent-filter>
+        </activity>
+        <activity android:label="@string/app_text_editor_name" android:icon="@mipmap/ic_launcher_text" android:name="ru.zdevs.zarchiver.ZTextEditor" android:exported="true" android:process=":text" android:configChanges="smallestScreenSize|screenSize|screenLayout|orientation" android:windowSoftInputMode="adjustResize|stateHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:host="*"/>
+                <data android:scheme="file"/>
+                <data android:scheme="content"/>
+                <data android:mimeType="text/*"/>
+                <data android:mimeType="application/octet-stream"/>
+                <data android:mimeType="application/json"/>
+                <data android:mimeType="application/javascript"/>
+            </intent-filter>
+        </activity>
+        <service android:name="ru.zdevs.zarchiver.service.ZArchiverService" android:enabled="true" android:process=":service" android:stopWithTask="false" android:singleUser="false" android:foregroundServiceType="dataSync"/>
+        <service android:name="ru.zdevs.zarchiver.service.ZArchiverClearTemp" android:enabled="true" android:singleUser="false" android:foregroundServiceType="dataSync"/>
+        <provider android:name="ru.zdevs.zarchiver.provider.FileProvider" android:exported="false" android:authorities="ru.zdevs.zarchiver.external" android:grantUriPermissions="true"/>
+        <provider android:name="ru.zdevs.zarchiver.provider.ArchiveFileProvider" android:exported="false" android:process=":archive" android:authorities="ru.zdevs.zarchiver.archive" android:grantUriPermissions="true"/>
+        <provider android:name="ru.zdevs.zarchiver.provider.PluginFileProvider" android:exported="false" android:process=":plugin" android:authorities="ru.zdevs.zarchiver.plugin" android:grantUriPermissions="true"/>
+        <provider android:name="rikka.shizuku.ShizukuProvider" android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" android:enabled="true" android:exported="true" android:multiprocess="false" android:authorities="ru.zdevs.zarchiver.shizuku"/>
+        <meta-data android:name="moe.shizuku.client.V3_SUPPORT" android:value="true"/>
+    </application>
+</manifest>

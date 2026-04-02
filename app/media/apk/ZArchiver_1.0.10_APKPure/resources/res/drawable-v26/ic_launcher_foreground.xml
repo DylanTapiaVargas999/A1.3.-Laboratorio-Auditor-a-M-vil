@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:height="108dp" android:width="108dp" android:viewportWidth="1080" android:viewportHeight="1080">
+    <path android:fillColor="@color/ic_launcher_shadow" android:pathData="M777,699l1,-119l-178,-178l-16,7l-14,-14l-194,295l116,116l42,27z"/>
+    <path android:fillColor="@android:color/white" android:pathData="M380,398l43,0l140,0l-84,219l95,-1l28,68l-223,1l86,-220l-54,0z"/>
+    <path android:fillColor="@android:color/white" android:pathData="M594,407l-36,89l76,188l69,0z"/>
+    <path android:fillColor="@color/ui_icon_bg_d" android:pathData="M105,0l73,42l363,209l-253,146z"/>
+    <path android:fillColor="@color/ui_icon_bg_l" android:pathData="M288,681l2,-285l-248,143z"/>
+    <path android:fillColor="@color/ui_icon_bg_d" android:pathData="M0,515l973,562l-973,0z"/>
+    <path android:fillColor="@color/ui_icon_bg_l" android:pathData="M973,1077l-75,-43l-358,-207l249,-144z"/>
+    <path android:fillColor="@color/ui_icon_bg_d" android:pathData="M1039,539l-247,-143l-3,287l291,-168z"/>
+    <path android:fillColor="@color/ui_icon_bg_l" android:pathData="M1080,0l-975,0l975,563z"/>
+</vector>

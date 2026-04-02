@@ -1,0 +1,9 @@
+package com.google.android.gms.internal.gtm;
+
+import java.io.IOException;
+/* loaded from: classes.dex */
+public final class zzrq extends IOException {
+    public zzrq(String str) {
+        super(str);
+    }
+}

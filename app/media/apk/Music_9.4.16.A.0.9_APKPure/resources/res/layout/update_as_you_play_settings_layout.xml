@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RadioGroup xmlns:android="http://schemas.android.com/apk/res/android" android:padding="18dp" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RadioButton android:textColor="?android:attr/textColorPrimary" android:id="@+id/radio_button_off" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:text="@string/update_as_you_play_setting_option_off" android:paddingStart="5dp"/>
+    <RadioButton android:textColor="?android:attr/textColorPrimary" android:id="@+id/radio_button_wifi" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10dp" android:text="@string/update_as_you_play_setting_option_wifi" android:paddingStart="5dp"/>
+    <RadioButton android:textColor="?android:attr/textColorPrimary" android:id="@+id/radio_button_all" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="15dp" android:text="@string/update_as_you_play_setting_option_all" android:paddingStart="5dp"/>
+</RadioGroup>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/item_container" android:layout_width="match_parent" android:layout_height="wrap_content" android:foreground="?attr/selectableItemBackground" app:cardBackgroundColor="?attr/colorPrimaryLight" app:cardCornerRadius="0dp" app:cardElevation="2dp" app:cardUseCompatPadding="true">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <com.sonyericsson.music.ui.SquareImageView android:id="@+id/image" android:layout_width="match_parent" android:layout_height="wrap_content" android:scaleType="centerCrop" android:adjustViewBounds="true" android:contentDescription="@null"/>
+            <ImageView android:layout_gravity="end|bottom" android:id="@+id/high_res_indicator" android:padding="@dimen/grid_high_res_padding" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="4dp" android:src="@drawable/hr_indicator_landingpage" android:layout_marginEnd="4dp"/>
+        </FrameLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/info_backplate" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_weight="1" android:paddingStart="8dp">
+                <TextView android:textAppearance="@style/Base.TextAppearance.AppCompat.Subhead" android:textColor="?android:attr/textColorPrimary" android:ellipsize="end" android:id="@+id/text1" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1"/>
+                <TextView android:textAppearance="@style/Base.TextAppearance.AppCompat.Body1" android:textColor="?android:attr/textColorSecondary" android:ellipsize="end" android:id="@+id/text2" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1"/>
+            </LinearLayout>
+            <RelativeLayout android:layout_width="wrap_content" android:layout_height="match_parent">
+                <com.sonyericsson.music.ui.ContextMenuIconView android:id="@+id/context_menu_icon" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_centerHorizontal="true" android:paddingStart="@dimen/listitem_narrow_padding" android:paddingEnd="@dimen/listitem_narrow_padding"/>
+                <FrameLayout android:id="@+id/context_menu_touch_area" android:background="@drawable/context_menu_touch_area_selector" android:layout_width="32dp" android:layout_height="match_parent" android:contentDescription="@string/context_menu_description_txt"/>
+            </RelativeLayout>
+        </LinearLayout>
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

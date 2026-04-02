@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gradient xmlns:android="http://schemas.android.com/apk/res/android" android:startColor="@color/ui_icon_tr_from" android:endColor="@color/ui_icon_tr_to" android:angle="45" android:type="linear"/>

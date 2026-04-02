@@ -1,0 +1,48 @@
+package com.google.android.material;
+/* loaded from: classes.dex */
+public abstract class R$attr {
+    public static int autoCompleteTextViewStyle = 2130968638;
+    public static int bottomSheetStyle = 2130968699;
+    public static int checkboxStyle = 2130968744;
+    public static int chipStyle = 2130968774;
+    public static int colorControlActivated = 2130968808;
+    public static int colorControlHighlight = 2130968809;
+    public static int colorError = 2130968811;
+    public static int colorOnSurface = 2130968827;
+    public static int colorPrimary = 2130968836;
+    public static int colorPrimaryVariant = 2130968844;
+    public static int colorSurface = 2130968851;
+    public static int editTextStyle = 2130968985;
+    public static int elevationOverlayAccentColor = 2130968987;
+    public static int elevationOverlayColor = 2130968988;
+    public static int elevationOverlayEnabled = 2130968989;
+    public static int floatingActionButtonStyle = 2130969064;
+    public static int isMaterial3Theme = 2130969155;
+    public static int isMaterialTheme = 2130969156;
+    public static int materialButtonStyle = 2130969305;
+    public static int materialButtonToggleGroupStyle = 2130969306;
+    public static int materialCalendarStyle = 2130969319;
+    public static int materialClockStyle = 2130969327;
+    public static int materialThemeOverlay = 2130969341;
+    public static int motionDurationLong2 = 2130969396;
+    public static int motionDurationMedium1 = 2130969399;
+    public static int motionDurationMedium2 = 2130969400;
+    public static int motionDurationMedium4 = 2130969402;
+    public static int motionDurationShort2 = 2130969404;
+    public static int motionDurationShort3 = 2130969405;
+    public static int motionDurationShort4 = 2130969406;
+    public static int motionEasingEmphasizedAccelerateInterpolator = 2130969410;
+    public static int motionEasingEmphasizedDecelerateInterpolator = 2130969411;
+    public static int motionEasingEmphasizedInterpolator = 2130969412;
+    public static int motionEasingLinearInterpolator = 2130969414;
+    public static int motionEasingStandardDecelerateInterpolator = 2130969417;
+    public static int nestedScrollable = 2130969438;
+    public static int radioButtonStyle = 2130969514;
+    public static int snackbarStyle = 2130969586;
+    public static int state_error = 2130969607;
+    public static int state_indeterminate = 2130969608;
+    public static int textAppearanceLineHeightEnabled = 2130969700;
+    public static int textInputStyle = 2130969724;
+    public static int theme = 2130969727;
+    public static int toolbarStyle = 2130969776;
+}

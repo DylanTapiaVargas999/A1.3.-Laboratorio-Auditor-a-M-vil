@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme.Settings" parent="@style/Base.v35.Settings">
+    </style>
+    <style name="AppTheme.Settings.Dark" parent="@style/Base.v35.Settings.Dark">
+    </style>
+    <style name="Base.v35.Settings" parent="@style/Base.v27.Settings">
+        <item name="android:windowBackground">?attr/colorPrimary</item>
+    </style>
+    <style name="Base.v35.Settings.Dark" parent="@style/Base.v27.Settings.Dark">
+        <item name="android:windowBackground">?attr/colorPrimary</item>
+    </style>
+</resources>

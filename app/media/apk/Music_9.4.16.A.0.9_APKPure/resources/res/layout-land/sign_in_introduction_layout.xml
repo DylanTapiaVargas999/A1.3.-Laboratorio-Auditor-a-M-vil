@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.sonyericsson.music.authentication.SignInIntroductionFragmentShadowWrapper xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="horizontal" android:id="@+id/wrap" android:background="?attr/defaultWindowBackgroundColor" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/header_image" android:layout_width="wrap_content" android:layout_height="match_parent" android:src="@drawable/drive_introduction_image" android:scaleType="fitCenter" android:adjustViewBounds="true"/>
+    <include layout="@layout/sign_in_introduction_page"/>
+</com.sonyericsson.music.authentication.SignInIntroductionFragmentShadowWrapper>

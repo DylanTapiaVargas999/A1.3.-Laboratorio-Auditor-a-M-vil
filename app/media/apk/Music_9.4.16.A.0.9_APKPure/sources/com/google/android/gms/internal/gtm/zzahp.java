@@ -1,0 +1,43 @@
+package com.google.android.gms.internal.gtm;
+/* loaded from: classes.dex */
+public final class zzahp extends zzacc implements zzadm {
+    private static final zzahp zzd;
+    private int zze;
+    private zzahr zzf;
+    private byte zzg = 2;
+
+    static {
+        zzahp zzahpVar = new zzahp();
+        zzd = zzahpVar;
+        zzacf.zzao(zzahp.class, zzahpVar);
+    }
+
+    private zzahp() {
+    }
+
+    public static zzahp zze() {
+        return zzd;
+    }
+
+    @Override // com.google.android.gms.internal.gtm.zzacf
+    public final Object zzb(int i, Object obj, Object obj2) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 == 2) {
+                return zzacf.zzal(zzd, "\u0001\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001ဉ\u0000", new Object[]{"zze", "zzf"});
+            } else if (i2 != 3) {
+                if (i2 != 4) {
+                    if (i2 != 5) {
+                        this.zzg = obj == null ? (byte) 0 : (byte) 1;
+                        return null;
+                    }
+                    return zzd;
+                }
+                return new zzaho(null);
+            } else {
+                return new zzahp();
+            }
+        }
+        return Byte.valueOf(this.zzg);
+    }
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:background="?attr/backgroundColorFileListItem" android:paddingLeft="4dp" android:paddingRight="4dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="4dp" android:paddingEnd="4dp">
+    <ImageView android:id="@+id/icon" android:padding="2dp" android:focusable="false" android:layout_width="wrap_content" android:layout_height="match_parent" android:layout_marginTop="1dp" android:layout_marginRight="5dp" android:scaleType="fitCenter" android:contentDescription="@null" android:layout_marginEnd="5dp"/>
+    <TextView android:textAppearance="?android:attr/textAppearanceLarge" android:textColor="?attr/defaultTextColorFileList" android:ellipsize="end" android:gravity="start|center_vertical" android:id="@+id/label" android:layout_width="0px" android:layout_height="wrap_content" android:maxLines="2" android:layout_weight="1" android:textIsSelectable="false"/>
+    <LinearLayout android:gravity="end|bottom" android:orientation="vertical" android:id="@+id/info" android:layout_width="wrap_content" android:layout_height="match_parent">
+        <TextView android:textAppearance="?android:attr/textAppearanceLarge" android:textColor="?attr/defaultTextColorFileListSub" android:gravity="end" android:id="@+id/info_date" android:paddingBottom="3dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textIsSelectable="false"/>
+        <TextView android:textAppearance="?android:attr/textAppearanceLarge" android:textColor="?attr/defaultTextColorFileListSub" android:gravity="end" android:id="@+id/info_size" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textIsSelectable="false"/>
+    </LinearLayout>
+</LinearLayout>

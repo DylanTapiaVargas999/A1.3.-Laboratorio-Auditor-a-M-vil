@@ -1,0 +1,7 @@
+package com.google.android.gms.internal.gtm;
+
+import java.io.IOException;
+/* loaded from: classes.dex */
+public abstract class zzyp {
+    public abstract void zza(byte[] bArr, int i, int i2) throws IOException;
+}

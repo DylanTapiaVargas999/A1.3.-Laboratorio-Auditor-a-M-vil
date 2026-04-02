@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.sonyericsson.music.ui.BlurredDrawerContainer xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/blurred_background" android:layout_width="match_parent" android:layout_height="match_parent" app:blurRadius="5" app:downScaleFactor="8" app:overlayColor="?attr/drawerOverlayColor">
+    <View android:layout_gravity="top" android:id="@+id/navigation_drawer_top_shade" android:background="@android:color/transparent" android:layout_width="match_parent" android:layout_height="0dp"/>
+    <LinearLayout android:orientation="vertical" android:id="@+id/content" android:layout_width="match_parent" android:layout_height="match_parent">
+        <androidx.recyclerview.widget.RecyclerView android:scrollbarStyle="outsideOverlay" android:id="@+id/drawer_list" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="0dp" android:choiceMode="singleChoice" android:layout_weight="1"/>
+        <LinearLayout android:orientation="vertical" android:id="@+id/extensions_wrap" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <View android:background="?attr/listDividerColor" android:layout_width="match_parent" android:layout_height="1dp"/>
+            <TextView android:textColor="?android:attr/textColorSecondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/music_other_recommended" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" style="@style/TextAppearance.AppCompat.Caption"/>
+            <androidx.recyclerview.widget.RecyclerView android:scrollbarStyle="outsideOverlay" android:id="@+id/extensions_list" android:nextFocusUp="@+id/drawer_list" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        </LinearLayout>
+    </LinearLayout>
+</com.sonyericsson.music.ui.BlurredDrawerContainer>

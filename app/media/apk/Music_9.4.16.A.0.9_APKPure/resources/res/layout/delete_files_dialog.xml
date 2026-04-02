@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:padding="16dp" android:layout_width="match_parent" android:layout_height="match_parent">
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="vertical" android:id="@+id/artist_view" android:paddingBottom="8dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_marginEnd="8dp">
+            <TextView android:textAppearance="@style/MusicAppTextAppearanceMedium" android:textSize="16dp" android:id="@+id/header_artist" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/artist_images_item" android:maxLines="1"/>
+            <TextView android:textAppearance="@style/MusicAppTextAppearanceSmallSecondary" android:textSize="14dp" android:id="@+id/artist_data" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1"/>
+        </LinearLayout>
+        <CheckBox android:id="@+id/artist_checkbox" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true"/>
+    </RelativeLayout>
+    <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_marginEnd="8dp">
+            <TextView android:textAppearance="@style/MusicAppTextAppearanceMedium" android:textSize="16dp" android:id="@+id/header_album" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/album_images_item" android:maxLines="1"/>
+            <TextView android:textAppearance="@style/MusicAppTextAppearanceSmallSecondary" android:textSize="14dp" android:id="@+id/album_data" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1"/>
+        </LinearLayout>
+        <CheckBox android:id="@+id/album_checkbox" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true"/>
+    </RelativeLayout>
+</LinearLayout>

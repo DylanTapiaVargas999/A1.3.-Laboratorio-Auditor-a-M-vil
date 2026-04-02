@@ -1,0 +1,43 @@
+package com.google.android.gms.internal.cast;
+/* loaded from: classes.dex */
+public final class zzop extends zztx implements zzvb {
+    private static final zzop zzb;
+    private int zzd;
+    private boolean zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+    private zzpl zzi;
+    private int zzj;
+    private boolean zzk;
+
+    static {
+        zzop zzopVar = new zzop();
+        zzb = zzopVar;
+        zztx.zzJ(zzop.class, zzopVar);
+    }
+
+    private zzop() {
+    }
+
+    @Override // com.google.android.gms.internal.cast.zztx
+    public final Object zzb(int i, Object obj, Object obj2) {
+        int i2 = i - 1;
+        if (i2 != 0) {
+            if (i2 == 2) {
+                return zztx.zzG(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002᠌\u0001\u0003᠌\u0002\u0004᠌\u0003\u0005ဉ\u0004\u0006᠌\u0005\u0007ဇ\u0006", new Object[]{"zzd", "zze", "zzf", zzjp.zza(), "zzg", zzjt.zza(), "zzh", zzit.zza(), "zzi", "zzj", zzjr.zza(), "zzk"});
+            } else if (i2 != 3) {
+                if (i2 != 4) {
+                    if (i2 != 5) {
+                        return null;
+                    }
+                    return zzb;
+                }
+                return new zzoo(null);
+            } else {
+                return new zzop();
+            }
+        }
+        return (byte) 1;
+    }
+}

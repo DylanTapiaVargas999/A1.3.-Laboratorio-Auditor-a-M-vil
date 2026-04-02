@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:icon="?attr/menuIconComment" android:id="@+id/bArchiveComment" android:visible="false" android:showAsAction="always"/>
+    <item android:icon="?attr/menuIconTool" android:id="@+id/bMenuTool" android:title="Tool" android:showAsAction="always">
+        <menu>
+            <item android:icon="?attr/menuIconCompress" android:id="@+id/bCompress" android:title="@string/MENU_COMPRESS_TO"/>
+            <item android:icon="?attr/menuIconExtract" android:id="@+id/bExtract" android:title="@string/MENU_EXTRACT_TO"/>
+            <item android:icon="?attr/menuIconTest" android:id="@+id/bTest" android:title="@string/MENU_TEST"/>
+            <item android:icon="?attr/menuIconCopy" android:id="@+id/bCopy" android:title="@string/MENU_COPY"/>
+            <item android:icon="?attr/menuIconCut" android:id="@+id/bCut" android:title="@string/MENU_CUT"/>
+            <item android:icon="?attr/menuIconPast" android:id="@+id/bPast" android:title="@string/MENU_PAST"/>
+            <item android:icon="?attr/menuIconDelete" android:id="@+id/bDelete" android:title="@string/MENU_DELETE"/>
+        </menu>
+    </item>
+    <item android:icon="?attr/menuIconViewMode" android:id="@+id/bMenuViewMode" android:title="@string/MENU_VIEW_MODE" android:showAsAction="always"/>
+    <item android:icon="?attr/menuIconMultiSelect" android:id="@+id/bMultiSelect" android:title="@string/MENU_MULTISELECT" android:showAsAction="ifRoom"/>
+    <item android:icon="?attr/menuIconSearch" android:id="@+id/bSearch" android:visible="false" android:title="@string/MENU_SEARCH" android:showAsAction="ifRoom"/>
+</menu>

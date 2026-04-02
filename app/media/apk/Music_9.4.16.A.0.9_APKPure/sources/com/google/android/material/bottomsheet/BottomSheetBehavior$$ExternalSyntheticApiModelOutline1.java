@@ -1,0 +1,4 @@
+package com.google.android.material.bottomsheet;
+/* loaded from: classes.dex */
+public abstract /* synthetic */ class BottomSheetBehavior$$ExternalSyntheticApiModelOutline1 {
+}

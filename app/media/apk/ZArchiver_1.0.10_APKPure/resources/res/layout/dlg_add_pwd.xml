@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:paddingLeft="@dimen/padding_tiny" android:paddingRight="@dimen/padding_tiny" android:layout_width="match_parent" android:layout_height="wrap_content" android:isScrollContainer="true">
+    <TextView android:textAppearance="?android:attr/textAppearanceSmall" android:gravity="start|center_vertical" android:id="@+id/tv_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/PWD_PASSWORD_LABEL" android:textAlignment="viewStart" android:labelFor="@+id/edt_name"/>
+    <EditText android:id="@+id/edt_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textUri"/>
+    <TextView android:textAppearance="?android:attr/textAppearanceSmall" android:gravity="start|center_vertical" android:id="@+id/tv_pwd" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/PWD_PASSWORD" android:textAlignment="viewStart" android:labelFor="@+id/edt_pwd"/>
+    <ru.zdevs.zarchiver.ui.text.EditPassword android:gravity="start|center_vertical" android:id="@+id/edt_pwd" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textPassword" android:importantForAccessibility="no"/>
+</LinearLayout>

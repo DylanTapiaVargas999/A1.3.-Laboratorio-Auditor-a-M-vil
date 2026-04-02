@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ru.zdevs.zarchiver.ui.layout.CheckableRelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" android:paddingLeft="?android:attr/listPreferredItemPaddingLeft" android:paddingRight="?android:attr/listPreferredItemPaddingRight" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <ImageView android:gravity="center_vertical" android:id="@+id/icon" android:paddingTop="@dimen/padding_medium" android:paddingBottom="@dimen/padding_medium" android:layout_width="?android:attr/listPreferredItemHeight" android:layout_height="?android:attr/listPreferredItemHeight" android:scaleType="centerInside" android:layout_alignTop="@+id/container" android:layout_alignBottom="@+id/container" android:contentDescription="@null" android:paddingEnd="?android:attr/listPreferredItemPaddingLeft" android:layout_alignParentStart="true"/>
+    <LinearLayout android:gravity="start|center_vertical" android:orientation="vertical" android:id="@+id/container" android:layout_width="match_parent" android:layout_height="?android:attr/listPreferredItemHeight" android:layout_toEndOf="@+id/icon">
+        <TextView android:textAppearance="?android:attr/textAppearanceListItemSmall" android:id="@+id/text" android:paddingBottom="@dimen/padding_tiny" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true"/>
+        <TextView android:textAppearance="?android:attr/textAppearanceListItemSecondary" android:id="@+id/desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true"/>
+    </LinearLayout>
+</ru.zdevs.zarchiver.ui.layout.CheckableRelativeLayout>

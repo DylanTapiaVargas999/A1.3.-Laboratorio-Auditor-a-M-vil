@@ -1,0 +1,48 @@
+package com.google.android.material;
+/* loaded from: classes.dex */
+public abstract class R$id {
+    public static int cancel_button = 2131296378;
+    public static int checked = 2131296397;
+    public static int circle_center = 2131296400;
+    public static int confirm_button = 2131296408;
+    public static int design_menu_item_action_area_stub = 2131296440;
+    public static int design_menu_item_text = 2131296441;
+    public static int fullscreen_header = 2131296520;
+    public static int indeterminate = 2131296557;
+    public static int material_clock_face = 2131296608;
+    public static int material_clock_hand = 2131296609;
+    public static int material_clock_level = 2131296610;
+    public static int material_clock_period_toggle = 2131296613;
+    public static int material_hour_tv = 2131296615;
+    public static int material_label = 2131296616;
+    public static int material_minute_tv = 2131296618;
+    public static int material_value_index = 2131296625;
+    public static int month_grid = 2131296663;
+    public static int month_navigation_fragment_toggle = 2131296665;
+    public static int month_navigation_next = 2131296666;
+    public static int month_navigation_previous = 2131296667;
+    public static int month_title = 2131296668;
+    public static int mtrl_calendar_day_selector_frame = 2131296732;
+    public static int mtrl_calendar_days_of_week = 2131296733;
+    public static int mtrl_calendar_frame = 2131296734;
+    public static int mtrl_calendar_main_pane = 2131296735;
+    public static int mtrl_calendar_months = 2131296736;
+    public static int mtrl_calendar_year_selector_frame = 2131296739;
+    public static int mtrl_child_content_container = 2131296741;
+    public static int mtrl_internal_children_alpha_tag = 2131296742;
+    public static int mtrl_picker_header_selection_text = 2131296746;
+    public static int mtrl_picker_header_toggle = 2131296748;
+    public static int mtrl_picker_title_text = 2131296752;
+    public static int selection_type = 2131296912;
+    public static int snackbar_action = 2131296929;
+    public static int snackbar_text = 2131296930;
+    public static int text_input_end_icon = 2131296999;
+    public static int text_input_error_icon = 2131297000;
+    public static int textinput_counter = 2131297003;
+    public static int textinput_error = 2131297004;
+    public static int textinput_helper_text = 2131297005;
+    public static int textinput_placeholder = 2131297006;
+    public static int textinput_prefix_text = 2131297007;
+    public static int textinput_suffix_text = 2131297008;
+    public static int unchecked = 2131297047;
+}

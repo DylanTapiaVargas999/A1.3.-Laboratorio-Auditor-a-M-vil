@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="abc_action_bar_content_inset_material">24dp</dimen>
+    <dimen name="abc_action_bar_content_inset_with_nav">80dp</dimen>
+    <dimen name="abc_action_bar_default_height_material">64dp</dimen>
+    <dimen name="abc_action_bar_default_padding_end_material">8dp</dimen>
+    <dimen name="abc_action_bar_default_padding_start_material">8dp</dimen>
+    <dimen name="abc_config_prefDialogWidth">580dp</dimen>
+    <dimen name="abc_text_size_subtitle_material_toolbar">16dp</dimen>
+    <dimen name="abc_text_size_title_material_toolbar">20dp</dimen>
+    <dimen name="context_menu_dot_radius">2dp</dimen>
+    <dimen name="design_navigation_max_width">320dp</dimen>
+    <dimen name="design_snackbar_action_inline_max_width">0dp</dimen>
+    <dimen name="design_snackbar_background_corner_radius">2dp</dimen>
+    <dimen name="design_snackbar_extra_spacing_horizontal">24dp</dimen>
+    <dimen name="design_snackbar_max_width">576dp</dimen>
+    <dimen name="design_snackbar_min_width">320dp</dimen>
+    <dimen name="design_snackbar_padding_vertical_2lines">@dimen/design_snackbar_padding_vertical</dimen>
+    <dimen name="design_tab_scrollable_min_width">160dp</dimen>
+    <dimen name="full_player_art_margin_land">24dp</dimen>
+    <dimen name="full_player_control_size">72dp</dimen>
+    <dimen name="full_player_controls_margin_land">36dp</dimen>
+    <dimen name="full_player_controls_top_padding">12dp</dimen>
+    <dimen name="full_player_metadata_bottom_padding">8dp</dimen>
+    <dimen name="full_player_padding_medium">40dp</dimen>
+    <dimen name="full_player_padding_small">28dp</dimen>
+    <dimen name="full_player_play_pause_size">90dp</dimen>
+    <dimen name="full_player_seekbar_padding_land">16dp</dimen>
+    <dimen name="full_player_text_spacing">10dp</dimen>
+    <dimen name="full_player_tracking_size">70dp</dimen>
+    <dimen name="landing_page_top_padding">330dp</dimen>
+    <dimen name="mr_dialog_fixed_width_major">60%</dimen>
+    <dimen name="mr_dialog_fixed_width_minor">90%</dimen>
+    <dimen name="mtrl_bottomappbar_height">64dp</dimen>
+    <dimen name="mtrl_toolbar_default_height">64dp</dimen>
+</resources>

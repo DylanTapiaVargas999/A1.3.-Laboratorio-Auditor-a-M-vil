@@ -1,0 +1,202 @@
+package com.google.android.gms.internal.cast;
+
+import com.sonyericsson.music.common.SettingsStore;
+import com.sonymobile.music.common.GoogleAnalyticsConstants;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+/* loaded from: classes.dex */
+final class zzvc {
+    private static final char[] zza;
+
+    static {
+        char[] cArr = new char[80];
+        zza = cArr;
+        Arrays.fill(cArr, ' ');
+    }
+
+    /* JADX INFO: Access modifiers changed from: package-private */
+    public static String zza(zzva zzvaVar, String str) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("# ");
+        sb.append(str);
+        zzd(zzvaVar, sb, 0);
+        return sb.toString();
+    }
+
+    static void zzb(StringBuilder sb, int i, String str, Object obj) {
+        if (obj instanceof List) {
+            for (Object obj2 : (List) obj) {
+                zzb(sb, i, str, obj2);
+            }
+        } else if (obj instanceof Map) {
+            for (Map.Entry entry : ((Map) obj).entrySet()) {
+                zzb(sb, i, str, entry);
+            }
+        } else {
+            sb.append('\n');
+            zzc(i, sb);
+            if (!str.isEmpty()) {
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append(Character.toLowerCase(str.charAt(0)));
+                for (int i2 = 1; i2 < str.length(); i2++) {
+                    char charAt = str.charAt(i2);
+                    if (Character.isUpperCase(charAt)) {
+                        sb2.append("_");
+                    }
+                    sb2.append(Character.toLowerCase(charAt));
+                }
+                str = sb2.toString();
+            }
+            sb.append(str);
+            if (obj instanceof String) {
+                sb.append(": \"");
+                sb.append(zzvu.zza(new zzta(((String) obj).getBytes(zzud.zza))));
+                sb.append('\"');
+            } else if (obj instanceof zztc) {
+                sb.append(": \"");
+                sb.append(zzvu.zza((zztc) obj));
+                sb.append('\"');
+            } else if (obj instanceof zztx) {
+                sb.append(" {");
+                zzd((zztx) obj, sb, i + 2);
+                sb.append("\n");
+                zzc(i, sb);
+                sb.append("}");
+            } else if (!(obj instanceof Map.Entry)) {
+                sb.append(": ");
+                sb.append(obj);
+            } else {
+                int i3 = i + 2;
+                sb.append(" {");
+                Map.Entry entry2 = (Map.Entry) obj;
+                zzb(sb, i3, "key", entry2.getKey());
+                zzb(sb, i3, SettingsStore.Preferences.Columns.VALUE, entry2.getValue());
+                sb.append("\n");
+                zzc(i, sb);
+                sb.append("}");
+            }
+        }
+    }
+
+    private static void zzc(int i, StringBuilder sb) {
+        while (i > 0) {
+            int i2 = 80;
+            if (i <= 80) {
+                i2 = i;
+            }
+            sb.append(zza, 0, i2);
+            i -= i2;
+        }
+    }
+
+    private static void zzd(zzva zzvaVar, StringBuilder sb, int i) {
+        int i2;
+        Object obj;
+        Method method;
+        String substring;
+        Object zzF;
+        Method method2;
+        HashSet hashSet = new HashSet();
+        HashMap hashMap = new HashMap();
+        TreeMap treeMap = new TreeMap();
+        Method[] declaredMethods = zzvaVar.getClass().getDeclaredMethods();
+        int length = declaredMethods.length;
+        int i3 = 0;
+        while (true) {
+            i2 = 3;
+            if (i3 >= length) {
+                break;
+            }
+            Method method3 = declaredMethods[i3];
+            if (!Modifier.isStatic(method3.getModifiers()) && method3.getName().length() >= 3) {
+                if (method3.getName().startsWith("set")) {
+                    hashSet.add(method3.getName());
+                } else if (Modifier.isPublic(method3.getModifiers()) && method3.getParameterTypes().length == 0) {
+                    if (method3.getName().startsWith("has")) {
+                        hashMap.put(method3.getName(), method3);
+                    } else if (method3.getName().startsWith("get")) {
+                        treeMap.put(method3.getName(), method3);
+                    }
+                }
+            }
+            i3++;
+        }
+        for (Map.Entry entry : treeMap.entrySet()) {
+            String substring2 = ((String) entry.getKey()).substring(i2);
+            if (substring2.endsWith("List") && !substring2.endsWith("OrBuilderList") && !substring2.equals("List") && (method2 = (Method) entry.getValue()) != null && method2.getReturnType().equals(List.class)) {
+                substring = substring2.substring(0, substring2.length() - 4);
+                zzF = zztx.zzF(method2, zzvaVar, new Object[0]);
+            } else if (!substring2.endsWith("Map") || substring2.equals("Map") || (method = (Method) entry.getValue()) == null || !method.getReturnType().equals(Map.class) || method.isAnnotationPresent(Deprecated.class) || !Modifier.isPublic(method.getModifiers())) {
+                if (hashSet.contains("set".concat(substring2)) && (!substring2.endsWith("Bytes") || !treeMap.containsKey("get".concat(String.valueOf(substring2.substring(0, substring2.length() - 5)))))) {
+                    Method method4 = (Method) entry.getValue();
+                    Method method5 = (Method) hashMap.get("has".concat(substring2));
+                    if (method4 != null) {
+                        Object zzF2 = zztx.zzF(method4, zzvaVar, new Object[0]);
+                        if (method5 != null) {
+                            if (!((Boolean) zztx.zzF(method5, zzvaVar, new Object[0])).booleanValue()) {
+                            }
+                            zzb(sb, i, substring2, zzF2);
+                        } else if (zzF2 instanceof Boolean) {
+                            if (!((Boolean) zzF2).booleanValue()) {
+                            }
+                            zzb(sb, i, substring2, zzF2);
+                        } else if (zzF2 instanceof Integer) {
+                            if (((Integer) zzF2).intValue() == 0) {
+                            }
+                            zzb(sb, i, substring2, zzF2);
+                        } else if (zzF2 instanceof Float) {
+                            if (Float.floatToRawIntBits(((Float) zzF2).floatValue()) == 0) {
+                            }
+                            zzb(sb, i, substring2, zzF2);
+                        } else if (zzF2 instanceof Double) {
+                            if (Double.doubleToRawLongBits(((Double) zzF2).doubleValue()) == 0) {
+                            }
+                            zzb(sb, i, substring2, zzF2);
+                        } else {
+                            if (zzF2 instanceof String) {
+                                obj = GoogleAnalyticsConstants.EMPTY_LABEL;
+                            } else if (zzF2 instanceof zztc) {
+                                obj = zztc.zzb;
+                            } else if (zzF2 instanceof zzva) {
+                                if (zzF2 == ((zzva) zzF2).zzu()) {
+                                }
+                                zzb(sb, i, substring2, zzF2);
+                            } else {
+                                if ((zzF2 instanceof Enum) && ((Enum) zzF2).ordinal() == 0) {
+                                }
+                                zzb(sb, i, substring2, zzF2);
+                            }
+                            if (zzF2.equals(obj)) {
+                            }
+                            zzb(sb, i, substring2, zzF2);
+                        }
+                    }
+                }
+                i2 = 3;
+            } else {
+                substring = substring2.substring(0, substring2.length() - 3);
+                zzF = zztx.zzF(method, zzvaVar, new Object[0]);
+            }
+            zzb(sb, i, substring, zzF);
+            i2 = 3;
+        }
+        if (zzvaVar instanceof zztv) {
+            Iterator zze = ((zztv) zzvaVar).zzb.zze();
+            if (zze.hasNext()) {
+                zztw zztwVar = (zztw) ((Map.Entry) zze.next()).getKey();
+                throw null;
+            }
+        }
+        zzvx zzvxVar = ((zztx) zzvaVar).zzc;
+        if (zzvxVar != null) {
+            zzvxVar.zzg(sb, i);
+        }
+    }
+}

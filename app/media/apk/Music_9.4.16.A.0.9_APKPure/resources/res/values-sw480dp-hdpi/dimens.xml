@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="edit_music_info_album_size">250dp</dimen>
+    <dimen name="landscape_left_pane_width">250dp</dimen>
+    <dimen name="widget_min_resize_width">300dp</dimen>
+    <dimen name="widget_min_width">460dp</dimen>
+    <dimen name="widget_source_image_top_padding">2.5dp</dimen>
+</resources>

@@ -1,0 +1,109 @@
+package com.sonyericsson.music.picker;
+
+import android.content.ContentUris;
+import android.content.Intent;
+import android.database.Cursor;
+import android.os.Bundle;
+import android.provider.MediaStore;
+import android.view.ContextMenu;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.CursorAdapter;
+import androidx.fragment.app.FragmentActivity;
+import androidx.loader.content.Loader;
+import com.sonyericsson.music.MusicActivity;
+import com.sonyericsson.music.R;
+import com.sonyericsson.music.common.DBUtils;
+import com.sonyericsson.music.common.LibraryArtistsQueryParams;
+import com.sonyericsson.music.common.PermissionCursorLoader;
+import com.sonyericsson.music.common.PermissionUtils;
+import com.sonyericsson.music.common.StringUtils;
+import com.sonyericsson.music.library.LibraryListAdapter;
+import com.sonyericsson.music.library.LibraryListFragment;
+import com.sonyericsson.music.library.SystemUIConfig;
+import com.sonyericsson.music.metadata.provider.MusicInfoStore;
+/* loaded from: classes.dex */
+public class SoundPickerFragment extends LibraryListFragment {
+    public static SoundPickerFragment newInstance() {
+        return new SoundPickerFragment();
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    @Override // com.sonyericsson.music.library.LibraryListFragment
+    public CursorAdapter getAdapter() {
+        return new SoundPickerAdapter(getActivity());
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    @Override // com.sonyericsson.music.library.LibraryListFragment, com.sonyericsson.music.library.LibraryBaseFragment
+    public View getHeaderView() {
+        return null;
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    @Override // com.sonyericsson.music.library.BaseFragment
+    public MusicActivity getMusicActivity() {
+        return null;
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    @Override // com.sonyericsson.music.library.LibraryListFragment
+    public String getNoContentText() {
+        return getString(R.string.music_strings_nocontent_txt);
+    }
+
+    @Override // com.sonyericsson.music.library.BaseFragment
+    protected SystemUIConfig getSystemUIConfig() {
+        return SystemUIConfig.noActionBar(getContext());
+    }
+
+    @Override // androidx.fragment.app.Fragment
+    public boolean onContextItemSelected(MenuItem menuItem) {
+        return false;
+    }
+
+    @Override // androidx.fragment.app.Fragment, android.view.View.OnCreateContextMenuListener
+    public void onCreateContextMenu(ContextMenu contextMenu, View view, ContextMenu.ContextMenuInfo contextMenuInfo) {
+    }
+
+    @Override // com.sonyericsson.music.library.LibraryListFragment, androidx.loader.app.LoaderManager.LoaderCallbacks
+    public Loader onCreateLoader(int i, Bundle bundle) {
+        FragmentActivity activity = getActivity();
+        return new PermissionCursorLoader(activity, MusicInfoStore.Audio.Media.EXTERNAL_CONTENT_URI, StringUtils.getLocalizedStringArray(activity.getResources().getString(R.string.music_library_unknown_artist_txt), DBUtils.UNKNOWN_ARTIST_SUBSTITUTION_STRING, LibraryArtistsQueryParams.getAudioColumns(activity)), "is_music = 0", null, DBUtils.ALL_TRACKS_SORT_ORDER_DATE_ADDED_DESC, PermissionUtils.getStoragePermissionString(false));
+    }
+
+    @Override // com.sonyericsson.music.library.LibraryBaseFragment, androidx.fragment.app.Fragment
+    public void onCreateOptionsMenu(Menu menu, MenuInflater menuInflater) {
+    }
+
+    @Override // com.sonyericsson.music.library.LibraryListFragment, android.widget.AdapterView.OnItemClickListener
+    public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
+        LibraryListAdapter libraryListAdapter = (LibraryListAdapter) this.mListView.getAdapter();
+        int i2 = ((Cursor) libraryListAdapter.getItem(i)).getInt(libraryListAdapter.getCursor().getColumnIndex("_id"));
+        Intent intent = new Intent("android.intent.action.PICK");
+        intent.setData(ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, i2));
+        intent.addFlags(1);
+        FragmentActivity activity = getActivity();
+        activity.setResult(-1, intent);
+        activity.finish();
+    }
+
+    @Override // com.sonyericsson.music.library.LibraryListFragment, androidx.loader.app.LoaderManager.LoaderCallbacks
+    public void onLoadFinished(Loader loader, Cursor cursor) {
+        if (cursor != null && cursor.getCount() != 0) {
+            super.onLoadFinished(loader, cursor);
+            return;
+        }
+        FragmentActivity activity = getActivity();
+        activity.setResult(0);
+        activity.finish();
+    }
+
+    @Override // com.sonyericsson.music.library.LibraryListFragment
+    protected boolean usesStoragePermission() {
+        return false;
+    }
+}

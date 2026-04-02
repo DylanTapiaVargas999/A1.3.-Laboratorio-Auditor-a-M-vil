@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="full_player_art_margin_land">38dp</dimen>
+    <dimen name="full_player_control_size">73dp</dimen>
+    <dimen name="full_player_controls_margin_land">44dp</dimen>
+    <dimen name="full_player_controls_top_padding">18dp</dimen>
+    <dimen name="full_player_metadata_bottom_padding">10dp</dimen>
+    <dimen name="full_player_padding_medium">25dp</dimen>
+    <dimen name="full_player_padding_small">18dp</dimen>
+    <dimen name="full_player_play_pause_size">93dp</dimen>
+    <dimen name="full_player_seekbar_padding_land">12dp</dimen>
+    <dimen name="full_player_text_size_1">26dp</dimen>
+    <dimen name="full_player_text_size_2">20dp</dimen>
+    <dimen name="full_player_text_spacing">8dp</dimen>
+</resources>

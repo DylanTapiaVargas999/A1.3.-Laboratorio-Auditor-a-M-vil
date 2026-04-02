@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:orientation="vertical" android:id="@+id/topPanel" android:layout_width="match_parent" android:layout_height="wrap_content">
+    <RelativeLayout android:gravity="start|center_vertical" android:orientation="horizontal" android:id="@+id/title_template" android:paddingTop="18dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="24dp" android:paddingEnd="24dp">
+        <TextView android:ellipsize="end" android:gravity="start" android:id="@+id/alertTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:textAlignment="viewStart" style="?android:attr/windowTitleStyle"/>
+        <ImageView android:id="@+id/titleButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/l_more_blk" android:layout_alignParentEnd="true"/>
+    </RelativeLayout>
+    <Space android:id="@+id/titleDividerNoCustom" android:visibility="gone" android:layout_width="match_parent" android:layout_height="8dp"/>
+</LinearLayout>
